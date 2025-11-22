@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import org.controlsfx.control.*?>
+
+<!-- <?import org.controlsfx.control.*?> -->
+
+<GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="900.0" prefHeight="1080.0" style="-fx-background-color: #d4f5db;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TakeAHike.Controllers.SearchScreenController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="126.0" minHeight="8.0" prefHeight="91.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="1.7976931348623157E308" minHeight="0.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="300.0" minWidth="300.0" prefWidth="408.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="872.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" percentHeight="100.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <ListView fx:id="dataListView" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="935.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" />
+            <TabPane fx:id="tabPane" prefHeight="393.0" prefWidth="300.0" tabClosingPolicy="UNAVAILABLE">
+              <tabs>
+                <Tab fx:id="filterTab" text="Filter">
+                     <content>
+                        <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="300.0" prefHeight="339.0" prefWidth="300.0" style="-fx-background-color: #B5B5B6;">
+                           <children>
+                              <Label fx:id="durationLabel" layoutX="141.0" layoutY="238.0" text="Duration" />
+                              <ComboBox fx:id="kidAges" layoutX="14.0" layoutY="78.0" prefWidth="150.0" />
+                              <ComboBox fx:id="durationUnit" layoutX="14.0" layoutY="227.0" prefHeight="26.0" prefWidth="103.0" />
+                              <Label fx:id="distanceLabel" layoutX="109.0" layoutY="326.0" text="Distance (km)" />
+                              <Label fx:id="regionLabel" layoutX="179.0" layoutY="35.0" prefHeight="18.0" prefWidth="111.0" text="Region" textAlignment="CENTER" />
+                              <Label fx:id="difficultyLabel" layoutX="181.0" layoutY="142.0" text="Diff" textAlignment="CENTER" />
+                              <CheckComboBox fx:id="difficulty" layoutX="14.0" layoutY="131.0" prefHeight="38.0" prefWidth="150.0" />
+                              <CheckComboBox fx:id="regionBox" layoutX="12.0" layoutY="25.0" prefHeight="38.0" prefWidth="154.0" />
+                              <RangeSlider fx:id="durationSlider" highValue="100.0" layoutX="18.0" layoutY="190.0" lowValue="0.0" max="100.0" prefHeight="25.0" prefWidth="265.0" showTickLabels="true" />
+                              <RangeSlider fx:id="distanceSlider" highValue="100.0" layoutX="18.0" layoutY="287.0" lowValue="0.0" max="100.0" prefHeight="25.0" prefWidth="265.0" showTickLabels="true" />
+                              <Label fx:id="childrenLabel" layoutX="181.0" layoutY="89.0" text="Children" />
+                              <Button fx:id="clearButton" layoutX="233.0" layoutY="362.0" mnemonicParsing="false" text=" Clear" />
+                           </children>
+                        </AnchorPane>
+                     </content></Tab>
+                <Tab fx:id="sortTab" text="Sort">
+                     <content>
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #B5B5B6;">
+                           <children>
+                              <ListView fx:id="sortListView" layoutX="7.0" layoutY="14.0" prefHeight="153.0" prefWidth="283.0" />
+                              <ComboBox fx:id="sortBox" layoutX="14.0" layoutY="179.0" prefHeight="38.0" prefWidth="128.0" promptText="Choose a sort" />
+                              <ComboBox fx:id="sortOrderBox" layoutX="161.0" layoutY="179.0" prefHeight="38.0" prefWidth="123.0" />
+                              <Button fx:id="sortButton" layoutX="112.0" layoutY="235.0" mnemonicParsing="false" text="Add a Sort" />
+                           </children>
+                        </AnchorPane>
+                     </content></Tab>
+              </tabs>
+            </TabPane>
+            <Label fx:id="listLabel" prefHeight="17.0" prefWidth="221.0" text="Label" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+               <GridPane.margin>
+                  <Insets top="45.0" />
+               </GridPane.margin>
+            </Label>
+         </children>
+      </GridPane>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+         <children>
+            <TextField fx:id="searchBar" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="400.0" promptText="Search" />
+            <Button fx:id="searchButton" mnemonicParsing="false" text="Search" visible="false" />
+         </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </HBox>
+      <Button fx:id="homeButton" mnemonicParsing="false" prefHeight="55.0" prefWidth="149.0" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets right="5.0" top="5.0" />
+         </GridPane.margin>
+         <graphic>
+            <ImageView fitHeight="70.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/undo.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <ImageView fx:id="logo" fitHeight="91.0" fitWidth="93.0" pickOnBounds="true" preserveRatio="true">
+          <image>
+            <Image url="@../icons/TakeAHike.png" />
+          </image>
+      </ImageView>
+   </children>
+</GridPane>

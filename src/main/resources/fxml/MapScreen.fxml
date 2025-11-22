@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<GridPane maxHeight="Infinity" maxWidth="Infinity" minHeight="0" minWidth="0" prefHeight="400" prefWidth="600" style="-fx-background-color: #C4F7D1;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TakeAHike.Controllers.MapScreenController">
+
+    <columnConstraints>
+        <!-- Left column (map) expands always -->
+        <ColumnConstraints hgrow="ALWAYS" minWidth="100" />
+        <!-- Right column (info panel) fixed-ish -->
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="150" prefWidth="250" />
+    </columnConstraints>
+
+    <rowConstraints>
+        <!-- Top row (buttons) keeps its height -->
+        <RowConstraints maxHeight="110" minHeight="30.0" prefHeight="110" vgrow="NEVER" />
+        <!-- Bottom row (map + info panel) grows -->
+        <RowConstraints minHeight="100.0" vgrow="ALWAYS" />
+    </rowConstraints>
+
+    <children>
+        <!-- Home button top right -->
+        <Button fx:id="homeButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #FFFFFF;" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="0">
+         <GridPane.margin>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </GridPane.margin>
+         <font>
+            <Font size="23.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="81.0" fitWidth="184.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/undo.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+
+        <!-- Left column: map container -->
+        <AnchorPane fx:id="mapContainer" minHeight="0" minWidth="0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+        </AnchorPane>
+
+        <!-- Right column: trail info panel -->
+        <GridPane maxWidth="300" minWidth="150" prefWidth="250" style="-fx-background-color: #FFFF;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="100" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+            </rowConstraints>
+
+            <children>
+                <Label fx:id="trailName" text="No Trail Selected" textAlignment="CENTER" textFill="#004b23" wrapText="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <font>
+                  <Font size="40.0" />
+               </font></Label>
+                <Label fx:id="trailDescription" alignment="TOP_LEFT" text="Select a point on the map to see its trail" textFill="#004b23" wrapText="true" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets bottom="10" left="10" right="10" top="10" />
+                    </GridPane.margin>
+               <font>
+                  <Font size="19.0" />
+               </font>
+                </Label>
+                <Button fx:id="trailButton" text="View Details" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+               <font>
+                  <Font size="19.0" />
+               </font></Button>
+            </children>
+        </GridPane>
+      <GridPane>
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="160.0" prefWidth="160.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Pane fx:id="pane" prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <ImageView fx:id="logo" fitHeight="110.0" fitWidth="109.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../icons/TakeAHike.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Pane maxHeight="100.0" maxWidth="160.0" minHeight="100.0" minWidth="160.0" prefHeight="100.0" prefWidth="160.0" style="-fx-background-color: white; -fx-background-radius: 20;" GridPane.columnIndex="1" GridPane.halignment="RIGHT">
+               <GridPane.margin>
+                  <Insets bottom="20.0" left="20.0" top="20.0" />
+               </GridPane.margin>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <children>
+                  <Label fx:id="easyLabel" layoutX="34.0" layoutY="12.0" text="Easy" />
+                  <Label fx:id="intermediateLabel" layoutX="33.0" layoutY="29.0" text="Intermediate" />
+                  <Label fx:id="hardLabel" layoutX="33.0" layoutY="46.0" text="Hard" />
+                  <Label fx:id="selectedLabel" layoutX="32.0" layoutY="66.0" text="Selected" />
+                  <Circle fill="BLUE" layoutX="20.0" layoutY="75.0" radius="7.0" stroke="WHITE" strokeType="INSIDE" />
+                  <Circle fill="RED" layoutX="20.0" layoutY="55.0" radius="7.0" stroke="WHITE" strokeType="INSIDE" />
+                  <Circle fill="GREEN" layoutX="20.0" layoutY="20.0" radius="7.0" stroke="WHITE" strokeType="INSIDE" />
+                  <Circle fill="ORANGE" layoutX="20.0" layoutY="38.0" radius="7.0" stroke="WHITE" strokeType="INSIDE" />
+               </children></Pane>
+         </children>
+      </GridPane>
+    </children>
+</GridPane>

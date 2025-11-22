@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import org.controlsfx.control.*?>
+
+<GridPane maxHeight="Infinity" maxWidth="Infinity" minHeight="0" minWidth="0" prefHeight="666.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #C8F0D4, #F7FFF9)" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="TakeAHike.Controllers.TrailScreenController">
+    <columnConstraints>
+        <!-- Left column (map) expands always -->
+        <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" />
+        <!-- Right column (info panel) fixed-ish -->
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="250.0" />
+    </columnConstraints>
+
+    <rowConstraints>
+        <!-- Top row (buttons) keeps its height -->
+        <RowConstraints maxHeight="110.0" minHeight="30.0" prefHeight="107.0" vgrow="NEVER" />
+        <!-- Bottom row (map + info panel) grows -->
+        <RowConstraints maxHeight="633.0" minHeight="100.0" prefHeight="593.0" vgrow="ALWAYS" />
+    </rowConstraints>
+
+    <children>
+
+              <!-- Right column: trail info panel -->
+        <GridPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="150" prefWidth="250" style="-fx-background-color: #FFFFFF;" styleClass="boarder" GridPane.columnSpan="2" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.vgrow="ALWAYS">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" maxWidth="429.3333333333333" minWidth="100.0" prefWidth="429.3333333333333" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="550.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="1.7976931348623157E308" minHeight="120.0" prefHeight="269.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="1.7976931348623157E308" minHeight="0.0" prefHeight="45.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="1.7976931348623157E308" minHeight="89.0" prefHeight="242.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+
+                  <children>
+            <Label fx:id="noReviewsLabel" opacity="0.71" prefHeight="166.0" prefWidth="370.0" textAlignment="CENTER" textFill="#004b23" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+               <font>
+                  <Font size="34.0" />
+               </font>
+               <GridPane.margin>
+                  <Insets left="190.0" />
+               </GridPane.margin>
+            </Label>
+                      <AnchorPane fx:id="pane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.rowSpan="2">
+
+                          <!-- Review TextArea anchored to top, left, right -->
+                          <TextArea fx:id="reviewText" prefHeight="150.0" prefWidth="700.0" promptText="Write a review" AnchorPane.leftAnchor="21.0" AnchorPane.rightAnchor="21.0" AnchorPane.topAnchor="10.0" />
+                          <Label fx:id="charCountLabel" text="0 / 500" AnchorPane.rightAnchor="25" AnchorPane.topAnchor="138" />
+
+                          <!-- Star rating HBox directly below TextArea -->
+                          <HBox fx:id="starBox" alignment="CENTER_LEFT" spacing="5.0" AnchorPane.leftAnchor="21.0" AnchorPane.topAnchor="175.0">
+                              <children>
+                                  <Button fx:id="star1" mnemonicParsing="false" style="-fx-font-size: 18;" text="☆" />
+                                  <Button fx:id="star2" mnemonicParsing="false" style="-fx-font-size: 18;" text="☆" />
+                                  <Button fx:id="star3" mnemonicParsing="false" style="-fx-font-size: 18;" text="☆" />
+                                  <Button fx:id="star4" mnemonicParsing="false" style="-fx-font-size: 18;" text="☆" />
+                                  <Button fx:id="star5" mnemonicParsing="false" style="-fx-font-size: 18;" text="☆" />
+                              </children>
+                          </HBox>
+
+                          <!-- Cultural CheckBox & Label below stars -->
+                          <CheckBox fx:id="culturalCheck" prefHeight="53.0" prefWidth="18.0" AnchorPane.leftAnchor="27.0" AnchorPane.topAnchor="207.0" />
+                          <Label fx:id="culturalLabel" text="Does your review include any culturally relevant information?" wrapText="true" AnchorPane.leftAnchor="52.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="225.0" />
+
+                          <!-- Submit and Cancel buttons anchored to bottom right -->
+                          <Button fx:id="submitButton" layoutX="424.0" layoutY="256.0" text="Submit" AnchorPane.bottomAnchor="20.666666666666686" AnchorPane.rightAnchor="21.0" />
+                          <Button fx:id="cancelButton" layoutX="487.0" layoutY="256.0" text="Cancel" AnchorPane.bottomAnchor="20.666666666666686" AnchorPane.rightAnchor="80" />
+
+                          <!-- Image buttons / labels anchored -->
+                          <Button fx:id="imageButton" text="Upload images" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="24.0" />
+                          <Label fx:id="imageLabel" opacity="0.58" text="Add up to 3 images" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="136.0" />
+                          <ImageView fx:id="image1" fitHeight="61.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="280.0" />
+                          <ImageView fx:id="image2" fitHeight="61.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="360.0" />
+                          <ImageView fx:id="image3" fitHeight="61.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="440.0" />
+               <GridPane.margin>
+                  <Insets left="12.0" right="13.0" top="25.0" />
+               </GridPane.margin>
+                      </AnchorPane>
+
+                      <Label fx:id="trailDescription" alignment="TOP_LEFT" maxWidth="1.7976931348623157E308" prefHeight="144.0" prefWidth="410.0" text="Details" wrapText="true" GridPane.rowIndex="2" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="50.0" />
+                    </GridPane.margin>
+               <font>
+                  <Font size="19.0" />
+               </font>
+                </Label>
+                      <TabPane fx:id="chartTabPane" prefHeight="421.0" prefWidth="550.0" style="-fx-background-color:linear-gradient(from 0% 0% to 0% 100%, #C8F0D4, #F7FFF9);-fx-border-color: transparent;-fx-background-radius: 15;-fx-border-radius: 15;" GridPane.columnIndex="1" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS">
+                          <stylesheets>
+                              <URL value="@style.css" />
+                          </stylesheets>
+                          <styleClass>
+                              <String fx:value="green-tabs" />
+                          </styleClass>
+
+                          <tabs>
+                              <!-- Reviews Tab -->
+                              <Tab fx:id="reviewsTab" text="Reviews">
+                                  <content>
+                                      <VBox alignment="TOP_CENTER" spacing="10" style="-fx-padding: 10;">
+                                          <GridPane alignment="CENTER">
+                                              <columnConstraints>
+                                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="616.0" minWidth="10.0" prefWidth="562.0" />
+                                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="510.0" minWidth="10.0" prefWidth="466.0" />
+                                              </columnConstraints>
+                                              <rowConstraints>
+                                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                              </rowConstraints>
+                                              <children>
+                                                  <CheckComboBox fx:id="filterComboBox" prefHeight="36.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP" />
+                                                  <Label fx:id="userReviewsLabel" prefHeight="26.0" prefWidth="173.0" style="-fx-font-size: 18px; -fx-text-fill: #004b23;" text="User Reviews" GridPane.valignment="TOP">
+                                    <GridPane.margin>
+                                       <Insets top="4.0" />
+                                    </GridPane.margin></Label>
+                                 <Label fx:id="averageRatingLabel" text="Label" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+                                    <GridPane.margin>
+                                       <Insets top="7.0" />
+                                    </GridPane.margin>
+                                 </Label>
+                                              </children>
+                                          </GridPane>
+                                          <ListView fx:id="reviewView" prefHeight="600.0" prefWidth="580.0" VBox.vgrow="ALWAYS" />
+                                      </VBox>
+                                  </content>
+                              </Tab>
+
+                              <!-- Elevation Chart Tab -->
+                              <Tab fx:id="elevationTab" text="Elevation Gain">
+                                  <content>
+                                      <LineChart fx:id="elevationGraph" stylesheets="@style.css" title="Elevation Gain">
+                                          <xAxis>
+                                              <CategoryAxis fx:id="distanceAxis" label="Distance" side="BOTTOM" />
+                                          </xAxis>
+                                          <yAxis>
+                                              <NumberAxis fx:id="elevationAxis" label="Elevation" side="LEFT" />
+                                          </yAxis>
+                                          <padding>
+                                              <Insets bottom="200.0" right="20.0" top="15.0" />
+                                          </padding>
+                                      </LineChart>
+                                  </content>
+                              </Tab>
+
+                              <!-- Rating Chart Tab -->
+                              <Tab fx:id="avgratingTab" text="Average Rating">
+                                  <content>
+                                      <PieChart fx:id="ratingChart" prefHeight="250.0" prefWidth="400.0" stylesheets="@style.css" title="Average Star Rating">
+                           <padding>
+                              <Insets bottom="200.0" right="20.0" top="15.0" />
+                           </padding></PieChart>
+                                  </content>
+                              </Tab>
+                          </tabs>
+                      </TabPane>
+                      <GridPane hgap="18" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="30.0" prefWidth="877.0" style="-fx-background-color: #FFFFFF;" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="115.69263458251953" minWidth="10.0" prefWidth="108.74176788330078" />
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="134.5" minWidth="10.0" prefWidth="85.75823211669922" />
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="141.0878143310547" minWidth="10.0" prefWidth="127.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label fx:id="trailDifficulty" style="-fx-background-radius: 30; -fx-label-padding: 5 10 5 10;" text="Difficulty" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <GridPane.margin>
+                        <Insets left="10.0" />
+                     </GridPane.margin>
+                  </Label>
+                  <Label fx:id="trailDistance" style="-fx-background-radius: 30; -fx-label-padding: 5 10 5 10; -fx-background-color: #F0F0F0;" text="Length (Distance)" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                  <Label fx:id="trailTime" style="-fx-background-radius: 30; -fx-label-padding: 5 10 5 10; -fx-background-color: #F0F0F0;" text="Length (Time)" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+               </children>
+               <GridPane.margin>
+                  <Insets top="5.0" />
+               </GridPane.margin>
+            </GridPane>
+            <HBox alignment="CENTER" fillHeight="false" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="384.0" spacing="5.0" GridPane.hgrow="SOMETIMES" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="SOMETIMES">
+               <children>
+                  <Button fx:id="reviewButton" mnemonicParsing="false" stylesheets="@style.css" text="Leave a Review">
+                     <font>
+                        <Font size="12.0" />
+                     </font></Button>
+                  <Button fx:id="deleteButton" alignment="CENTER" mnemonicParsing="false" stylesheets="@style.css" text="Delete Trail">
+                     <font>
+                        <Font size="12.0" />
+                     </font></Button>
+                  <Button fx:id="editButton" mnemonicParsing="false" text="Edit Trail" />
+                  <Button fx:id="DOCButton" mnemonicParsing="false" text="DOC" />
+               </children>
+               <GridPane.margin>
+                  <Insets left="6.0" />
+               </GridPane.margin>
+            </HBox>
+            <ImageView fx:id="trailImage" fitHeight="314.0" fitWidth="429.0" pickOnBounds="true" preserveRatio="true" GridPane.valignment="TOP">
+               <GridPane.margin>
+                  <Insets bottom="10.0" />
+               </GridPane.margin>
+            </ImageView>
+            <Label fx:id="childLabel" text="Label" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP">
+               <GridPane.margin>
+                  <Insets top="5.0" />
+               </GridPane.margin></Label>
+            </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+        </GridPane>
+      <Pane prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="1250.0" spacing="10.0">
+               <children>
+                      <Label fx:id="trailName" prefHeight="100.0" prefWidth="325.0" text="No Trail Selected" textAlignment="CENTER" textFill="#004b23" wrapText="true">
+                     <font>
+                        <Font size="30.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="10.0" top="20.0" />
+                     </HBox.margin>
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </Label>
+                  <Text fx:id="trailLocation" fill="#004b23" strokeType="OUTSIDE" strokeWidth="0.0" text="Location" wrappingWidth="125.0">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="5.0" top="20.0" />
+                     </HBox.margin>
+                  </Text>
+                  <ImageView fx:id="mapIcon" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../icons/map.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets bottom="5.0" top="5.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <ImageView fx:id="heartIcon" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../icons/heart.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets top="14.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <ImageView fitHeight="60.0" fitWidth="140.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+               <padding>
+                  <Insets left="100.0" />
+               </padding>
+            </HBox>
+            <ImageView fx:id="logo" fitHeight="110.0" fitWidth="109.0" layoutX="2.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/TakeAHike.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+        <Button fx:id="homeButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="0">
+         <GridPane.margin>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="25.0" />
+         </GridPane.margin>
+         <font>
+            <Font size="23.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="63.0" fitWidth="114.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/undo.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+    </children>
+</GridPane>

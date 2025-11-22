@@ -1,0 +1,193 @@
+/* Default button style */
+.button {
+    -fx-background-color: #E5E7EB; /* Light gray */
+    -fx-text-fill: black;
+    -fx-background-radius: 30; /* Rounded corners */
+    -fx-cursor: hand;
+    -fx-transition: background-color 0.3s ease;
+}
+
+/* Pressed (darker) state */
+.button:pressed {
+    -fx-background-color: #B4B7BD; /* Darker gray */
+    -fx-text-fill: white;
+}
+.button:hover {
+    -fx-background-color: #dce3fa;
+}
+
+.main-button {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-size: 16px;
+    -fx-pref-height: 60px;
+    -fx-cursor: hand;
+}
+
+/* Hover effect */
+.main-button:hover {
+    -fx-background-color: #dce3fa;
+    -fx-transition: background-color 0.3s ease;
+}
+
+/* Pressed effect */
+.main-button:pressed {
+    -fx-background-color: #B4B7BD;
+    -fx-text-fill: white;
+}
+
+/* Search Field */
+.text-field {
+    -fx-background-radius: 15;   /* round inside corners */
+    -fx-border-radius: 15;       /* round the border */
+    -fx-border-width: 1;         /* optional: thickness */
+
+    -fx-font-size: 16px;      /* makes text bigger */
+    -fx-padding: 10 15 10 15; /* adds vertical + horizontal padding */
+    -fx-pref-height: 40;      /* increases overall height */
+}
+
+.boarder {
+    -fx-background-color: #B5B5B6;
+    -fx-background-radius: 30;
+    -fx-background-insets: 10;
+    -fx-padding: 10;
+}
+.boarder2 {
+    -fx-background-color: #B5B5B6;
+    -fx-background-radius: 30;
+    -fx-background-insets: 10;
+}
+/* ListView container */
+.list-view {
+    -fx-background-color: #f9f9f9;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+}
+
+/* === List cells === */
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333;
+    -fx-font-size: 12px;
+    -fx-padding: 10;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: transparent transparent #eeeeee transparent; /* thin divider line */
+}
+
+/* Remove divider on last cell */
+.list-cell:empty {
+    -fx-border-color: transparent;
+}
+
+/* Hover effect */
+.list-cell:filled:hover {
+    -fx-background-color: #f0f0f0;
+    -fx-cursor: hand;
+}
+
+/* Selected cell */
+.list-cell:filled:selected {
+    -fx-background-color: #4caf50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.tab-pane {
+    -fx-background-color: grey;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 12;
+    -fx-background-radius: 8;
+}
+
+/* Default button style */
+.menu-button {
+    -fx-background-color: #E5E7EB; /* Light gray */
+    -fx-text-fill: black;
+    -fx-background-radius: 30; /* Rounded corners */
+    -fx-cursor: hand;
+    -fx-transition: background-color 0.3s ease;
+}
+
+/* Pressed (darker) state */
+.menu-button:pressed {
+    -fx-background-color: #B4B7BD; /* Darker gray */
+    -fx-text-fill: white;
+}
+.menu-button:hover {
+    -fx-background-color: #dce3fa;
+}
+
+.menu-button {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-size: 16px;
+    -fx-pref-height: 60px;
+    -fx-cursor: hand;
+}
+
+/* Hover effect */
+.menu-button:hover {
+    -fx-background-color: #dce3fa;
+}
+
+/* Pressed effect */
+.menu-button:armed,
+.menu-button:showing {
+    -fx-background-color: #B4B7BD;
+    -fx-text-fill: white;
+}
+
+.menu-button > .arrow-button {
+    -fx-padding: 0;
+}
+
+.menu-button > .arrow-button > .arrow {
+    -fx-padding: 0;
+}
+
+/* Green tab style */
+.green-tabs .tab-header-area .tab {
+    -fx-background-color: #004b23;   /* dark forest green */
+    -fx-text-fill: white;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 6 15 6 15;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.green-tabs .tab-header-area .tab-header-background {
+    -fx-background-color: #FFFFFF; /* Replace with your desired color */
+}
+
+/* When tab is selected — slightly brighter green */
+.green-tabs .tab-header-area .tab:selected {
+    -fx-background-color: #006837;
+    -fx-text-fill: white;
+}
+
+/* Ensures text remains white */
+.green-tabs .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab {
+    -fx-background-color: grey;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 6 12 12 12;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6 6 0 0;
+    -fx-cursor: hand;
+}
+.tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 6 6 0 0;
+}

@@ -1,0 +1,291 @@
+@startuml
+left to right direction
+skinparam defaultFontSize 25
+skinparam NodeSep 50
+skinparam RankSep 2
+
+' Model (interacts with database)
+class   Database{
+    - {static} {final} log: Logger
+    - url: String
+    - trailDAO: TrailDAO
+
+    + connect() : Connection
+    + runSql(sql : String) : void
+    + createDatabaseFile(url : String) : void
+    + createDefaultTables() : void
+}
+class   TrailDAO{
+    - {static} {final} log: Logger
+    database: Database
+    - dataManager: DataManager
+
+    + addTrail(trail : Trail, tableName : String) : void
+    + addTrailsFromCSV(filename : String, maoriFilename : String) : void
+    + getAllTrails(tableName : String) : List<Trails>
+    + filterTrails(search : String, tableName : String, difficulty : String, duration : int, durationUnit : String,
+        distance : double, maori : boolean, oneWay : boolean, region : String) : List<Trail>
+    - queryTrails(filteredTrails : List<Trail>, rs: ResultSet) : void throws SQLException
+    + getTrailCoordinates() : Map<Integer, Map<String, Object>>
+    + deleteTrail(tablename : String, id : String) : void
+}
+
+
+
+class   ReviewDAO{
+    - {final} {static} log : Logger
+    - database : Database
+    - dataManager : DataManager
+
+    + addReview(review : Review) : void
+    + deleteReview(review : Review) : void
+    + getTrailReviews(id : String) : List<Review>
+}
+class   Review{
+    - id : int
+    - trailId : String
+    - text : String
+    - translation : String
+    - imageUrls : List<String>
+    - images : String
+    - cultural : boolean
+
+    + equals(o : Object) : boolean
+}
+
+
+class   Trail {
+    - {final} description : String
+    - id : String
+    - {final} trailName : String
+    - {final} difficulty : String
+    - {final} duration : String
+    - {final} image : String
+    - webpageUrl : String
+    - {final} distance : double
+    - {final} latitude : double
+    - {final} longitude : double
+    - {final} elevation : double
+    - {final} region : String
+    - elevationFetcher : ElevationFetcher
+
+    + equals(o : Object) : boolean
+}
+class   User{
+    - {final} wishList : List<Trail>
+
+    + addToWishList(trail : Trail) : void
+    + removeFromWishlist(trail : Trail) : void
+    + clearWishList() : void
+}
+
+' View
+class MainScreenController{
+
+    + search() : void
+    + setTexts(translatedIntoMaori : boolean) : void
+}
+abstract class  ScreenController{
+    - {final} appManager : AppManager
+
+    # ScreenController(appManager : AppManager)
+    # {abstract} getFxmlFile() : String
+    # {abstract} getTitle() : String
+}
+
+class WishlistScreenController{
+    - currentTrail : Trail
+    - translatedIntoMaori : boolean
+
+    - setTrailDetails(trail : trail, grid : GridPane) : void
+    - removeButtonInitialize(trail : trail, grid : GridPane) : void
+    - setTranslations(translated : boolean) : void
+    - confirmEvent(prompt : String) : Boolean
+
+}
+
+
+class TrailScreenController{
+    + trailId : String
+    + tralService : TrailService
+    + trailDAO : TrailDAO
+    + reviewDAO : ReviewDAO
+    - selectedFiles : List<File>
+    - {final} translatedIntoMaori : boolean
+
+    + deleteTrail() : void
+    + uploadImage() : void
+    + submitReview() throws IOException : void
+    + cancelReview() : void
+    + showReviews() : void
+    + setTranslations(translatesIntoMaori : Boolean) : void
+}
+
+
+
+class   AddTrailScreenController{
+    - image : Image
+    - imageUrl : String
+    - trailDAO : TrailDAO
+    - wgs84Point : Point
+    - trailService : TrailService
+
+    + submitTrail() : void
+    + uploadImage() : void
+    + setTranslations(translatedIntoMaori : boolean) : void
+
+
+}
+
+' note left of TrailScreenController::submitReviews
+'     Uses TranslatorText.Post
+' end note
+class MapScreenController{
+    - rollingTimeline : TimeLine
+
+    + updateTrailText(trai : Trail) : void
+    - startRolling() : void
+}
+class ScreenNavigator{
+    - {final} stage : Stage
+    - {final} rootPane : BorderPane
+    - mainscreenController : MainScreenController
+    - mapScreenController : MapScreenController
+    - searchScreenController : SearchScreenController
+    - trailScreenController : TrailScreenController
+
+    - launchScreen(ScreenController) : void
+    + launchMainScreen(AppManager) : void
+    + launchMapScreen(AppManager) : void
+    + launchSearchScreen(AppManager) : void
+    + launchTrailScreen(AppManager, trailId : String) : void
+    + launchAddTrailScreen(AppManager) : void
+}
+class SearchScreenController{
+    - {final} dataManager : DataManager
+    - allTrails : List<Trail>
+    - displayedTrails : List<Trail>
+    - filterAttributesChanges : HashSet<String>
+    - trailDAO : TrailDAO
+    - {final} kidAgePresets : Map<String, TrailFilterPreset>
+    - {final} kidAgePresetsMaori :  Map<String, TrailFilterPreset>
+
+    + applyAllFilters() : void
+    + setTexts(translatedMaori : boolean) : void
+    + searchData(keyword : String) : void
+    + initializeSliders() : void
+}
+
+static class TrailFilterPreset {
+    distance : double
+    duration : double
+    difficulty : String
+    durationUnit : String
+}
+
+' Controller
+class   AppManager{
+    - {final} navigator: ScreenNavigator
+    - {final} translator: TranslatorText
+    - {final} user: User
+    - search: String
+    - database: Database
+    - translatedIntoMaori: boolean
+    - url: String
+    - tablename: String
+
+    + translateButtonClicked() : void
+}
+' class   NZTMConverter{
+
+'     + {static} nztm2000ToLatLon(x : double, y : double) : double[]
+' }
+class  MapManager{
+    - {final} appManager : AppManager
+    - {final} mapView : MapView
+    - {final} graphicsOverlay : GraphicsOverlay
+    - currentMarkerSize : float
+    - {final} database : Database
+    - {final} trailDAO : TrailDAO
+    - graphicsById : Map<String, Graphic>
+    - selectedGraphic : Map<Graphic, Color>
+
+    + attachToContainer(container : AnchorPane) : void
+    + addPoints(pointsMap : Map<Integer, Map<String, Object>>) : void
+    + selectedPoint(id : String) : void
+    + getTrailAtPoint(clickPoint : Point2D, callback : java.util.function.Consumer<Trail>) : void
+    + zoomOnTrail(id : String) : Trail
+}
+
+' Service classes
+class   TrailService{
+
+    + confirmEvent(prompt : String) : Boolean
+    + informationEvent(prompt : String) : void
+    + getDuration(minutes : int, hours : int, days : int) : String
+    + isValidTrail(name : String, description : String, difficulty : String, distance : Double,
+        minutes : int, hours : int, days : int, wgs84Point : Point) : boolean
+}
+class   TranslatorText{
+    - {static} key : String
+    - {final} endpoint : String
+    - {final} routeToMaori : String
+    - {final} routeToEnglish : String
+    - {final} url : String
+    - {static} {final} location : String
+    - {final} client : OkHttpClient
+    - {static} {final} dict : Map<String, String>
+
+    + Post(String) throws IPException : String
+    + {static} getTranslation(String) : String
+}
+' note left of TranslatorText::Post
+'     This method uses the TranslatorAPI
+' end note
+
+' note left of TranslatorText::getTranslation
+'     This method uses the dictionary stored in a json file
+' end note
+
+class   DataManager{
+    - translator : TranslatorText
+
+    + loadFileAsTrails(filename : String) : List<Trail>
+    + formatData(trails : List<Trails>, translatedIntoMaori : boolean) : List<String>
+    + searchData(trails : List<Trail>, keyword : String) : List<Trail>
+    + difficultyFilter(trails : List<Trail>, difficulty : String) : List<Trail>
+    + getTrailDetailsById(trails : List<Trail>, trailId : String) : List<String>
+    + exactDurationFilter(trails : List<Trail>, userNumber : int, userUnit : String,
+        translatedToMaori : boolean) : List<Trail>
+    + durationMatches(trailDuration : String, userNumber : double, userUnit : String,
+        translatedIntoMaori : boolean) : boolean
+    + filterOneWay(results : List<Trail>, isMaori : boolean) : List<Trail>
+}
+
+
+SearchScreenController *-- TrailFilterPreset : contains
+
+User "1" o-- "many" Trail : has
+Trail "1" *-- "many" Review : has
+ScreenController <|-- MainScreenController
+ScreenController <|-- TrailScreenController
+ScreenController <|-- AddTrailScreenController
+ScreenController <|-- MapScreenController
+ScreenController <|-- SearchScreenController
+ScreenController <|-- WishlistScreenController
+AppManager -- ScreenController
+ScreenNavigator "1" -- "1" AppManager : has
+ScreenController  --  ScreenNavigator : uses
+Database "1" -- "1" TrailDAO
+TrailDAO "1" -- "1" DataManager
+AppManager "1"-- "1" TranslatorText : has
+MapScreenController "1" -- "1" MapManager : has
+TrailService "1" <-- "1" TrailScreenController : uses
+TrailService "1" <-- "1" AddTrailScreenController : uses
+AppManager "1"-- "1" User : has
+AppManager "1"-- "1" Database : has
+ReviewDAO "1" -- "1" DataManager : has
+ReviewDAO "1"-- "1" Database : has
+ReviewDAO "1" ..> "many" Review : uses
+
+@enduml
