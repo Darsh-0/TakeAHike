@@ -62,7 +62,7 @@
 2. Clone the repository:
 
 ```bash
-git clone https://eng-git.canterbury.ac.nz/seng202-2025/seng202-25-team3.git
+git clone git@github.com:Darsh-0/TakeAHike.git
 ```
 3. Open a terminal and navigate to the folder containing the seng202-25-team3.jar file.
 
